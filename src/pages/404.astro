@@ -1,0 +1,36 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import { SITE } from "@/config";
+import { getUi } from "@/i18n/ui";
+import { getCurrentPageLocaleLinks, localizePath } from "@/utils/locale";
+
+const locale = "zh";
+const t = getUi(locale);
+const localeLinks = getCurrentPageLocaleLinks(Astro.url.pathname);
+---
+
+<Layout locale={locale} localeLinks={localeLinks} title={`404 | ${SITE.title}`} description={t.page.notFoundTitle}>
+  <Header {locale} {localeLinks} />
+
+  <main
+    id="main-content"
+    class="app-layout flex flex-1 items-center justify-center"
+  >
+    <div class="mb-14 flex flex-col items-center justify-center">
+      <h1 class="text-9xl font-bold text-accent">404</h1>
+      <span aria-hidden="true">¯\_(ツ)_/¯</span>
+      <p class="mt-4 text-2xl sm:text-3xl">{t.page.notFoundTitle}</p>
+      <LinkButton
+        href={localizePath("/", locale)}
+        class="my-6 text-lg underline decoration-dashed underline-offset-8"
+      >
+        {t.page.notFoundCta}
+      </LinkButton>
+    </div>
+  </main>
+
+  <Footer {locale} />
+</Layout>

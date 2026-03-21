@@ -1,0 +1,38 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import Main from "@/layouts/Main.astro";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Card from "@/components/Card.astro";
+import Pagination from "@/components/Pagination.astro";
+import { getUi } from "@/i18n/ui";
+import { filterPostsByLocale } from "@/utils/blog";
+import { getCurrentPageLocaleLinks } from "@/utils/locale";
+import { SITE } from "@/config";
+
+const locale = "zh";
+const t = getUi(locale);
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getCollection("blog");
+  return paginate(filterPostsByLocale(posts, "zh"), { pageSize: SITE.postPerPage });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const localeLinks = getCurrentPageLocaleLinks(Astro.url.pathname);
+---
+
+<Layout locale={locale} localeLinks={localeLinks} title={`${t.page.postsTitle} | ${SITE.title}`} description={t.page.postsDesc}>
+  <Header {locale} {localeLinks} />
+  <Main locale={locale} pageTitle={t.page.postsTitle} pageDesc={t.page.postsDesc}>
+    <ul>
+      {page.data.map(data => <Card locale={locale} {...data} />)}
+    </ul>
+  </Main>
+
+  <Pagination locale={locale} {page} />
+
+  <Footer locale={locale} noMarginTop={page.lastPage > 1} />
+</Layout>

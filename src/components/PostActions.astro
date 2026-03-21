@@ -1,0 +1,160 @@
+---
+import { readFile } from "node:fs/promises";
+import type { CollectionEntry } from "astro:content";
+import IconCopy from "@/assets/icons/IconCopy.svg";
+import IconGitHub from "@/assets/icons/IconGitHub.svg";
+import IconMarkdown from "@/assets/icons/IconMarkdown.svg";
+import { SITE } from "@/config";
+import { getUi } from "@/i18n/ui";
+import { getPostMarkdownPath } from "@/utils/blog";
+
+type Props = {
+  class?: string;
+  post: CollectionEntry<"blog">;
+  variant?: "pill" | "minimal";
+};
+
+const { post, class: className = "", variant = "pill" } = Astro.props;
+const t = getUi(post.data.lang);
+const markdownContent = await readFile(new URL(`../../${post.filePath}`, import.meta.url), "utf-8");
+const githubHref = SITE.editPost.url.trim() ? `${SITE.editPost.url}${post.filePath}` : "";
+const markdownHref = getPostMarkdownPath(post);
+const actionId = `post-actions-${post.id.replaceAll(/[^\w-]/g, "-")}`;
+const panelClass =
+  variant === "pill"
+    ? "inline-flex items-center overflow-hidden rounded-full border border-border bg-surface text-foreground/80"
+    : "inline-flex items-center gap-2 text-foreground/45";
+const itemClass =
+  variant === "pill"
+    ? "inline-flex h-9 w-9 items-center justify-center transition hover:text-accent"
+    : "inline-flex h-5 w-5 items-center justify-center transition hover:text-accent";
+const iconClass = variant === "pill" ? "h-[1.125rem] w-[1.125rem]" : "h-[1.0625rem] w-[1.0625rem]";
+const tooltipClass =
+  "pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 rounded-md bg-foreground px-2 py-1 text-xs whitespace-nowrap text-background opacity-0 shadow-sm transition duration-150 group-hover:opacity-100";
+---
+
+<div
+  id={actionId}
+  class:list={["relative", className]}
+  data-post-actions
+  data-copy-label={t.post.copy}
+  data-copied-label={t.post.copied}
+  data-copy-failed-label={t.post.copyFailed}
+  data-markdown={markdownContent}
+>
+  <div class={panelClass}>
+    <button
+      type="button"
+      class={`${itemClass} group relative`}
+      data-copy-button
+      aria-label={t.post.copy}
+      title={t.post.copy}
+    >
+      <IconCopy class={iconClass} />
+      <span class={tooltipClass} data-copy-tooltip>{t.post.copy}</span>
+    </button>
+
+    <a
+      href={markdownHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={`${itemClass} group relative`}
+      aria-label={t.post.viewMd}
+      title={t.post.viewMd}
+    >
+      <IconMarkdown class={iconClass} />
+      <span class={tooltipClass}>{t.post.viewMd}</span>
+    </a>
+
+    {
+      githubHref && (
+        <a
+          href={githubHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={`${itemClass} group relative`}
+          aria-label={t.post.githubMd}
+          title={t.post.githubMd}
+        >
+          <IconGitHub class={iconClass} />
+          <span class={tooltipClass}>{t.post.githubMd}</span>
+        </a>
+      )
+    }
+  </div>
+</div>
+
+<script is:inline define:vars={{ actionId }}>
+  function copyMarkdown(markdown) {
+    if (navigator.clipboard?.writeText) {
+      return navigator.clipboard.writeText(markdown);
+    }
+
+    return new Promise((resolve, reject) => {
+      const textarea = document.createElement("textarea");
+      textarea.value = markdown;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand("copy");
+        resolve();
+      } catch (error) {
+        reject(error);
+      } finally {
+        textarea.remove();
+      }
+    });
+  }
+
+  function initPostActions() {
+    const root = document.getElementById(actionId);
+    if (!(root instanceof HTMLElement)) return;
+    if (root.dataset.bound === "true") return;
+    root.dataset.bound = "true";
+
+    const copyButton = root.querySelector("[data-copy-button]");
+    const markdown = root.dataset.markdown ?? "";
+    const copyLabel = root.dataset.copyLabel ?? "Copy";
+    const copiedLabel = root.dataset.copiedLabel ?? "Copied";
+    const copyFailedLabel = root.dataset.copyFailedLabel ?? "Copy failed";
+    const copyTooltip = root.querySelector("[data-copy-tooltip]");
+
+    copyButton?.addEventListener("click", async () => {
+      try {
+        await copyMarkdown(markdown);
+        copyButton.setAttribute("title", copiedLabel);
+        copyButton.setAttribute("aria-label", copiedLabel);
+        if (copyTooltip) {
+          copyTooltip.textContent = copiedLabel;
+        }
+        window.setTimeout(() => {
+          copyButton.setAttribute("title", copyLabel);
+          copyButton.setAttribute("aria-label", copyLabel);
+          if (copyTooltip) {
+            copyTooltip.textContent = copyLabel;
+          }
+        }, 1600);
+      } catch {
+        copyButton.setAttribute("title", copyFailedLabel);
+        copyButton.setAttribute("aria-label", copyFailedLabel);
+        if (copyTooltip) {
+          copyTooltip.textContent = copyFailedLabel;
+        }
+        window.setTimeout(() => {
+          copyButton.setAttribute("title", copyLabel);
+          copyButton.setAttribute("aria-label", copyLabel);
+          if (copyTooltip) {
+            copyTooltip.textContent = copyLabel;
+          }
+        }, 2200);
+      }
+    });
+  }
+
+  document.addEventListener("astro:page-load", initPostActions);
+  initPostActions();
+</script>

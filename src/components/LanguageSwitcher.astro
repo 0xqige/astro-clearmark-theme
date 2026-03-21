@@ -1,0 +1,174 @@
+---
+import IconFileLanguage from "@/assets/icons/IconFileLanguage.svg";
+import IconLanguage from "@/assets/icons/IconLanguage.svg";
+import { LOCALES, type Locale } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
+import { getLocaleLabel, type LocaleLinks } from "@/utils/locale";
+
+type Props = {
+  locale: Locale;
+  links: LocaleLinks;
+  label?: string;
+  compact?: boolean;
+  showUnavailable?: boolean;
+  iconVariant?: "globe" | "document" | "language";
+  variant?: "default" | "minimal";
+};
+
+const {
+  locale,
+  links,
+  label = getUi(locale).nav.languageSwitch,
+  compact = false,
+  showUnavailable = false,
+  iconVariant = "globe",
+  variant = "default",
+} = Astro.props;
+
+const t = getUi(locale);
+const alternateLocale = LOCALES.find(targetLocale => targetLocale !== locale);
+const alternateHref = alternateLocale ? links[alternateLocale] : undefined;
+const alternateLabel = alternateLocale ? getLocaleLabel(alternateLocale) : undefined;
+const tooltipClass =
+  "pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 rounded-md bg-foreground px-2 py-1 text-xs whitespace-nowrap text-background opacity-0 shadow-sm transition duration-150 group-hover:opacity-100";
+---
+
+{
+  compact ? (
+    alternateHref && alternateLocale ? (
+      <a
+        href={alternateHref}
+        hreflang={alternateLocale}
+        class:list={[
+          "focus-outline group relative inline-flex items-center justify-center transition hover:text-accent",
+          variant === "minimal"
+            ? "h-5 w-5 text-foreground/45"
+            : "border border-border bg-background text-foreground/80",
+          iconVariant === "document"
+            ? variant === "minimal"
+              ? ""
+              : "h-11 w-11 rounded-2xl shadow-sm"
+            : variant === "minimal"
+              ? ""
+              : "size-9 rounded-full",
+        ]}
+        title={`${label}: ${alternateLabel}`}
+        aria-label={`${label}: ${alternateLabel}`}
+      >
+        {
+          iconVariant === "document" ? (
+            <IconFileLanguage class="size-6" aria-hidden="true" />
+          ) : iconVariant === "language" ? (
+            <IconLanguage
+              class={`shrink-0 ${variant === "minimal" ? "h-[1.125rem] w-[1.125rem]" : "size-5"}`}
+              aria-hidden="true"
+            />
+          ) : (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18" />
+              <path d="M12 3a14.5 14.5 0 0 1 0 18" />
+              <path d="M12 3a14.5 14.5 0 0 0 0 18" />
+            </svg>
+          )
+        }
+        <span class={tooltipClass}>{`${label}: ${alternateLabel}`}</span>
+      </a>
+    ) : (
+      showUnavailable && (
+        <span
+          class:list={[
+            "group relative inline-flex items-center justify-center",
+            variant === "minimal"
+              ? "h-5 w-5 text-foreground/30"
+              : "border border-dashed border-border text-foreground/55",
+            iconVariant === "document"
+              ? variant === "minimal"
+                ? ""
+                : "h-11 w-11 rounded-2xl"
+              : variant === "minimal"
+                ? ""
+                : "size-9 rounded-full",
+          ]}
+          title={t.common.noTranslation}
+          aria-label={t.common.noTranslation}
+        >
+          {
+            iconVariant === "document" ? (
+              <IconFileLanguage class="size-6" aria-hidden="true" />
+            ) : iconVariant === "language" ? (
+              <IconLanguage
+                class={`shrink-0 ${variant === "minimal" ? "h-[1.125rem] w-[1.125rem]" : "size-5"}`}
+                aria-hidden="true"
+              />
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18" />
+                <path d="M12 3a14.5 14.5 0 0 1 0 18" />
+                <path d="M12 3a14.5 14.5 0 0 0 0 18" />
+              </svg>
+            )
+          }
+          <span class={tooltipClass}>{t.common.noTranslation}</span>
+        </span>
+      )
+    )
+  ) : (
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-xs uppercase tracking-[0.2em] text-foreground/55">{label}</span>
+      <div class="flex flex-wrap items-center gap-2">
+        {LOCALES.map(targetLocale => {
+          const href = links[targetLocale];
+          const isCurrent = targetLocale === locale;
+          return href ? (
+            <a
+              href={href}
+              hreflang={targetLocale}
+              aria-current={isCurrent ? "page" : undefined}
+              class:list={[
+                "rounded-full border px-3 py-1 text-sm transition",
+                isCurrent
+                  ? "border-accent bg-accent/10 text-accent"
+                  : "border-border bg-background text-foreground/80 hover:border-accent/40 hover:text-accent",
+              ]}
+            >
+              {getLocaleLabel(targetLocale)}
+            </a>
+          ) : (
+            showUnavailable && (
+              <span
+                class="rounded-full border border-dashed border-border px-3 py-1 text-sm text-foreground/55"
+                title={t.common.noTranslation}
+              >
+                {getLocaleLabel(targetLocale)}
+              </span>
+            )
+          );
+        })}
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@import "./typography.css";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root,
+html[data-theme="light"] {
+  --background: #faf6ef;
+  --foreground: #1f1f1b;
+  --accent: #0f766e;
+  --muted: #efe5d6;
+  --border: #dccdb7;
+  --surface: rgba(255, 252, 247, 0.92);
+  --surface-strong: #fffaf2;
+}
+
+html[data-theme="dark"] {
+  --background: #101615;
+  --foreground: #edf2ea;
+  --accent: #67e8cf;
+  --muted: #1b2422;
+  --border: #2f3f3b;
+  --surface: rgba(22, 30, 28, 0.9);
+  --surface-strong: #161e1c;
+}
+
+@theme inline {
+  --font-app: var(--font-google-sans-code);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-accent/75;
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-muted) transparent;
+  }
+  html {
+    @apply overflow-y-scroll scroll-smooth;
+  }
+  body {
+    @apply flex min-h-svh flex-col bg-background font-app text-foreground selection:bg-accent/75 selection:text-background;
+    background-image:
+      radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 12%, transparent) 0, transparent 28rem),
+      radial-gradient(circle at bottom right, color-mix(in srgb, var(--accent) 10%, transparent) 0, transparent 24rem);
+  }
+  a,
+  button {
+    @apply outline-offset-1 outline-accent focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-dashed;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility max-w-app {
+  @apply max-w-3xl;
+}
+
+@utility app-layout {
+  @apply mx-auto w-full max-w-app px-4;
+}
+
+.active-nav {
+  @apply underline decoration-wavy decoration-2 underline-offset-8;
+}
+
+.content-panel {
+  @apply rounded-3xl border border-border bg-surface shadow-[0_18px_55px_-30px_rgba(15,23,42,0.35)];
+}
+
+/* Source: https://piccalil.li/blog/a-more-modern-css-reset/ */
+/* Anything that has been anchored to should have extra scroll margin */
+:target {
+  scroll-margin-block: 1rem;
+}

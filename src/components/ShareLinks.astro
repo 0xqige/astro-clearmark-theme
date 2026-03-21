@@ -1,0 +1,42 @@
+---
+import type { Locale } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
+import { SHARE_LINKS } from "@/constants";
+import LinkButton from "./LinkButton.astro";
+
+type Props = {
+  locale: Locale;
+};
+
+const { locale } = Astro.props;
+const t = getUi(locale);
+const URL = Astro.url;
+const linkTitles = {
+  WhatsApp: t.social.whatsapp,
+  Facebook: t.social.facebook,
+  X: t.social.x,
+  Telegram: t.social.telegram,
+  Pinterest: t.social.pinterest,
+  Mail: t.social.mail,
+} as const;
+---
+
+{
+  SHARE_LINKS.length > 0 && (
+    <div class="flex flex-none flex-col items-center justify-center gap-1 md:items-start">
+      <span class="italic">{t.common.shareThisPost}</span>
+      <div class="text-center">
+        {SHARE_LINKS.map(social => (
+          <LinkButton
+            href={`${social.href + URL}`}
+            class="scale-90 p-2 hover:rotate-6 sm:p-1"
+            title={linkTitles[social.name as keyof typeof linkTitles]}
+          >
+            <social.icon class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" />
+            <span class="sr-only">{linkTitles[social.name as keyof typeof linkTitles]}</span>
+          </LinkButton>
+        ))}
+      </div>
+    </div>
+  )
+}
