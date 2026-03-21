@@ -318,27 +318,19 @@ const nextPost =
     const codeBlocks = Array.from(document.querySelectorAll("pre"));
 
     for (const codeBlock of codeBlocks) {
-      const wrapper = document.createElement("div");
-      wrapper.style.position = "relative";
-
-      const computedStyle = getComputedStyle(codeBlock);
-      const hasFileNameOffset =
-        computedStyle.getPropertyValue("--file-name-offset").trim() !== "";
-
-      codeBlock.parentNode?.insertBefore(wrapper, codeBlock);
-      wrapper.appendChild(codeBlock);
-
-      const topClass = hasFileNameOffset
-        ? "top-(--file-name-offset)"
-        : "top-3";
+      if (codeBlock.querySelector(":scope > .copy-code")) continue;
 
       const copyButton = document.createElement("button");
-      copyButton.className = `copy-code absolute end-3 ${topClass} border-2 border-border bg-surface-strong px-2 py-1 text-[10px] leading-4 text-foreground font-medium shadow-[3px_3px_0_0_var(--color-shadow)]`;
+      copyButton.className =
+        "copy-code absolute top-3 end-3 z-10 inline-flex size-8 items-center justify-center text-foreground/45 opacity-60 transition hover:text-foreground/80 hover:opacity-100 focus-visible:text-foreground/80 focus-visible:opacity-100";
       copyButton.type = "button";
-      copyButton.innerText = copyLabel;
+      copyButton.innerHTML = getCopyIcon();
+      copyButton.setAttribute("aria-label", copyLabel);
+      copyButton.setAttribute("title", copyLabel);
       codeBlock.setAttribute("tabindex", "0");
+      codeBlock.classList.add("has-copy-code");
 
-      wrapper.appendChild(copyButton);
+      codeBlock.appendChild(copyButton);
 
       copyButton.addEventListener("click", async () => {
         await copyCode(codeBlock, copyButton);
@@ -350,11 +342,32 @@ const nextPost =
     const code = block.querySelector("code");
     const text = code?.innerText ?? "";
     await navigator.clipboard.writeText(text);
-    button.innerText = copiedLabel;
+    button.innerHTML = getCopiedIcon();
+    button.setAttribute("aria-label", copiedLabel);
+    button.setAttribute("title", copiedLabel);
 
     setTimeout(() => {
-      button.innerText = copyLabel;
+      button.innerHTML = getCopyIcon();
+      button.setAttribute("aria-label", copyLabel);
+      button.setAttribute("title", copyLabel);
     }, 1500);
+  }
+
+  function getCopyIcon() {
+    return `
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+    `;
+  }
+
+  function getCopiedIcon() {
+    return `
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6 9 17l-5-5"></path>
+      </svg>
+    `;
   }
 
   attachCopyButtons();

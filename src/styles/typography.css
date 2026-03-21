@@ -103,7 +103,11 @@
 
   /* ===== Code Blocks & Syntax Highlighting ===== */
   .astro-code {
-    @apply flex border-2 border-border bg-(--shiki-light-bg) text-(--shiki-light) outline-border [&_span]:text-(--shiki-light);
+    @apply relative flex border-2 border-border bg-(--shiki-light-bg) text-(--shiki-light) outline-border [&_span]:text-(--shiki-light);
+  }
+
+  .astro-code.has-copy-code {
+    @apply pe-14 pt-12;
   }
 
   html[data-theme="dark"] .astro-code {
