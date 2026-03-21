@@ -149,7 +149,14 @@ const isActive = (path: string) => {
         {
           localeLinks && (
             <li class="col-span-2 pt-1 sm:w-auto sm:pt-0">
-              <LanguageSwitcher locale={locale} links={localeLinks} compact showUnavailable />
+              <LanguageSwitcher
+                locale={locale}
+                links={localeLinks}
+                compact
+                iconVariant="language"
+                showUnavailable
+                variant="minimal"
+              />
             </li>
           )
         }
