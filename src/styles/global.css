@@ -102,8 +102,16 @@ html[data-theme="dark"] {
   @apply max-w-3xl;
 }
 
+@utility max-w-chrome {
+  @apply max-w-6xl;
+}
+
 @utility app-layout {
   @apply mx-auto w-full max-w-app px-4;
+}
+
+@utility chrome-layout {
+  @apply mx-auto w-full max-w-chrome px-4;
 }
 
 .active-nav {
