@@ -16,8 +16,8 @@ html[data-theme="light"] {
   --surface: #fff9e8;
   --surface-strong: #f1e3b8;
   --shadow: #201c2c;
-  --grid: rgba(32, 28, 44, 0.12);
-  --scanline: rgba(255, 255, 255, 0.28);
+  --background-glow: color-mix(in srgb, var(--accent) 14%, transparent);
+  --background-glow-secondary: rgba(255, 255, 255, 0.2);
 }
 
 html[data-theme="dark"] {
@@ -31,8 +31,8 @@ html[data-theme="dark"] {
   --surface: #1b1627;
   --surface-strong: #29203a;
   --shadow: #08070d;
-  --grid: rgba(246, 241, 210, 0.12);
-  --scanline: rgba(255, 255, 255, 0.06);
+  --background-glow: color-mix(in srgb, var(--accent) 16%, transparent);
+  --background-glow-secondary: rgba(246, 241, 210, 0.06);
 }
 
 @theme inline {
@@ -48,7 +48,6 @@ html[data-theme="dark"] {
   --color-surface: var(--surface);
   --color-surface-strong: var(--surface-strong);
   --color-shadow: var(--shadow);
-  --color-grid: var(--grid);
 }
 
 @layer base {
@@ -64,11 +63,10 @@ html[data-theme="dark"] {
   body {
     @apply flex min-h-svh flex-col bg-background font-app text-foreground antialiased selection:bg-accent selection:text-background;
     background-image:
-      linear-gradient(to bottom, var(--scanline) 0, transparent 1px),
-      linear-gradient(to right, var(--grid) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
-      radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 18%, transparent) 0, transparent 22rem);
-    background-size: 100% 4px, 18px 18px, 18px 18px, auto;
+      radial-gradient(circle at top left, var(--background-glow) 0, transparent 24rem),
+      radial-gradient(circle at top right, var(--background-glow-secondary) 0, transparent 18rem),
+      linear-gradient(180deg, color-mix(in srgb, var(--surface) 20%, transparent), transparent 30%);
+    background-attachment: fixed;
     image-rendering: pixelated;
   }
   a,
