@@ -10,6 +10,12 @@ tags:
   - starter
   - intro
 description: A quick tour of the ClearMark starter and the readable-by-default structure it ships with.
+summary: ClearMark is a compact Astro blog starter designed to keep content easy to scan, easy to index, and easy to understand for both human readers and AI systems.
+faq:
+  - question: What does ClearMark optimize for first?
+    answer: ClearMark prioritizes clear content structure, lightweight pages, and reading-focused defaults before decorative interface complexity.
+  - question: Is ClearMark only for technical blogs?
+    answer: No. It works well for personal blogs, engineering notes, changelogs, and documentation-style publishing as long as the content benefits from clear structure.
 ---
 
 ClearMark is a compact blog starter for teams and individuals who want a calm publishing surface without giving up structure that works well for both AI and human readers.

@@ -10,6 +10,12 @@ tags:
   - starter
   - 介绍
 description: 快速了解 ClearMark 默认提供的阅读增强能力，以及它为何适合 AI 与人类共同阅读。
+summary: ClearMark 是一个紧凑的 Astro 博客 starter，优先保证内容结构清晰、页面轻量，并让文章同时更适合人类阅读和 AI 理解。
+faq:
+  - question: ClearMark 最优先优化的是什么？
+    answer: ClearMark 优先优化内容结构、页面轻量性和阅读体验，而不是先堆叠复杂的装饰性界面能力。
+  - question: ClearMark 只适合技术博客吗？
+    answer: 不是。它同样适合个人博客、工程笔记、更新日志和偏文档型内容站点，只要内容需要清晰结构，它就能发挥作用。
 ---
 
 ClearMark 是一个面向团队和个人的紧凑博客 starter。它想做的是提供一个安静的发布表面，同时保留对 AI 与人类都真正有价值的阅读工具与清晰结构。

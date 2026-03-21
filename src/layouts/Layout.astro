@@ -10,13 +10,19 @@ type Props = {
   locale?: Locale;
   localeLinks?: Partial<Record<Locale, string>>;
   title?: string;
+  schemaTitle?: string;
   author?: string;
   profile?: string;
   description?: string;
+  summary?: string;
   ogImage?: string;
-  canonicalURL?: string;
+  canonicalURL?: string | URL;
+  markdownURL?: string;
   pubDatetime?: Date;
   modDatetime?: Date | null;
+  keywords?: string[];
+  schemaType?: "website" | "blog-posting" | "person";
+  faq?: { question: string; answer: string }[];
   scrollSmooth?: boolean;
 };
 
@@ -24,34 +30,91 @@ const {
   locale = (Astro.currentLocale as Locale | undefined) ?? SITE.lang,
   localeLinks = getCurrentPageLocaleLinks(Astro.url.pathname),
   title = SITE.title,
+  schemaTitle = title,
   author = SITE.author,
   profile = SITE.profile,
   description = SITE.desc,
+  summary,
   ogImage = SITE.ogImage ? `/${SITE.ogImage}` : "/og.png",
   canonicalURL = new URL(Astro.url.pathname, Astro.url),
+  markdownURL,
   pubDatetime,
   modDatetime,
+  keywords = [],
+  schemaType = "website",
+  faq = [],
   scrollSmooth = false,
 } = Astro.props;
 
+const languageMap: Record<Locale, string> = {
+  zh: "zh-CN",
+  en: "en",
+};
+
+const normalizedLanguage = languageMap[locale];
+const canonicalHref =
+  canonicalURL instanceof URL ? canonicalURL.href : new URL(canonicalURL, Astro.url).href;
+const markdownHref = markdownURL ? new URL(markdownURL, Astro.url).href : null;
 const socialImageURL = new URL(ogImage, Astro.url);
 const rssLink = localizePath("/rss.xml", locale);
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: `${title}`,
-  image: `${socialImageURL}`,
-  datePublished: `${pubDatetime?.toISOString()}`,
-  ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-  author: [
-    {
-      "@type": "Person",
-      name: `${author}`,
-      ...(profile && { url: profile }),
-    },
-  ],
+const authorData = {
+  "@type": "Person",
+  name: `${author}`,
+  ...(profile && { url: profile }),
 };
+
+const structuredDataByType = {
+  website: {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.title,
+    headline: `${schemaTitle}`,
+    description,
+    url: canonicalHref,
+    inLanguage: normalizedLanguage,
+  },
+  "blog-posting": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: `${schemaTitle}`,
+    description,
+    ...(summary && { abstract: summary }),
+    image: `${socialImageURL}`,
+    mainEntityOfPage: canonicalHref,
+    url: canonicalHref,
+    inLanguage: normalizedLanguage,
+    author: [authorData],
+    ...(pubDatetime && { datePublished: pubDatetime.toISOString() }),
+    ...(modDatetime && { dateModified: modDatetime.toISOString() }),
+    ...(keywords.length > 0 && { keywords }),
+  },
+  person: {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: `${schemaTitle}`,
+    description,
+    url: profile || canonicalHref,
+    image: `${socialImageURL}`,
+  },
+} as const;
+
+const structuredData = structuredDataByType[schemaType];
+const faqStructuredData =
+  faq.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faq.map(item => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      }
+    : null;
 ---
 
 <!doctype html>
@@ -64,7 +127,8 @@ const structuredData = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonicalURL} />
+    <link rel="canonical" href={canonicalHref} />
+    {markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
     <meta name="generator" content={Astro.generator} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -90,11 +154,12 @@ const structuredData = {
     <!-- Open Graph / Facebook -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:url" content={canonicalHref} />
     <meta property="og:image" content={socialImageURL} />
 
     <!-- Article Published/Modified time -->
     {
+      schemaType === "blog-posting" &&
       pubDatetime && (
         <meta
           property="article:published_time"
@@ -103,6 +168,7 @@ const structuredData = {
       )
     }
     {
+      schemaType === "blog-posting" &&
       modDatetime && (
         <meta
           property="article:modified_time"
@@ -113,7 +179,7 @@ const structuredData = {
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:url" content={canonicalHref} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={socialImageURL} />
@@ -124,6 +190,15 @@ const structuredData = {
       is:inline
       set:html={JSON.stringify(structuredData)}
     />
+    {
+      faqStructuredData && (
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify(faqStructuredData)}
+        />
+      )
+    }
 
     <!-- Enable RSS feed auto-discovery  -->
     <!-- https://docs.astro.build/en/recipes/rss/#enabling-rss-feed-auto-discovery -->

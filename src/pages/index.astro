@@ -23,7 +23,14 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 ---
 
-<Layout locale={locale} localeLinks={localeLinks} title={`${SITE.title} | ${t.site.description}`} description={t.site.description}>
+<Layout
+  locale={locale}
+  localeLinks={localeLinks}
+  title={`${SITE.title} | ${t.site.description}`}
+  schemaTitle={SITE.title}
+  description={t.site.description}
+  schemaType="website"
+>
   <Header {locale} {localeLinks} />
   <main id="main-content" data-layout="index" class="mx-auto mt-6 w-full max-w-6xl px-4">
     <section

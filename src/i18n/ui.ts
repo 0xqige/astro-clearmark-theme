@@ -113,6 +113,10 @@ export const ui = {
     post: {
       previousPost: "上一篇",
       nextPost: "下一篇",
+      authorLabel: "作者",
+      languageLabel: "语言",
+      summaryTitle: "摘要",
+      faqTitle: "常见问题",
       copy: "复制",
       copied: "已复制",
       mdActions: "Markdown 操作",
@@ -235,6 +239,10 @@ export const ui = {
     post: {
       previousPost: "Previous Post",
       nextPost: "Next Post",
+      authorLabel: "Author",
+      languageLabel: "Language",
+      summaryTitle: "Summary",
+      faqTitle: "FAQ",
       copy: "Copy",
       copied: "Copied",
       mdActions: "Markdown actions",

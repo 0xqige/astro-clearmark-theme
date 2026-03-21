@@ -4,6 +4,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import { getCurrentPageLocaleLinks, getLocaleFromPath } from "@/utils/locale";
+import { getUi } from "@/i18n/ui";
 import Layout from "./Layout.astro";
 import { SITE } from "@/config";
 
@@ -12,9 +13,17 @@ type Props = MarkdownLayoutProps<{ title: string }>;
 const { frontmatter } = Astro.props;
 const locale = getLocaleFromPath(Astro.url.pathname);
 const localeLinks = getCurrentPageLocaleLinks(Astro.url.pathname);
+const t = getUi(locale);
 ---
 
-<Layout title={`${frontmatter.title} | ${SITE.title}`} {locale} {localeLinks}>
+<Layout
+  title={`${frontmatter.title} | ${SITE.title}`}
+  schemaTitle={SITE.title}
+  description={t.site.description}
+  schemaType="person"
+  {locale}
+  {localeLinks}
+>
   <Header {locale} {localeLinks} />
   <Breadcrumb {locale} />
   <main id="main-content" class="app-layout">

@@ -9,6 +9,7 @@ const blog = defineCollection({
   schema: ({ image }) =>
     z.object({
       author: z.string().default(SITE.author),
+      authorUrl: z.string().url().optional(),
       pubDatetime: z.date(),
       modDatetime: z.date().optional().nullable(),
       slug: z.string().optional(),
@@ -22,7 +23,16 @@ const blog = defineCollection({
       image: image().or(z.string()).optional(),
       category: z.string().optional().nullable(),
       description: z.string(),
+      summary: z.string().optional(),
       canonicalURL: z.string().optional(),
+      faq: z
+        .array(
+          z.object({
+            question: z.string(),
+            answer: z.string(),
+          })
+        )
+        .optional(),
       hideEditPost: z.boolean().optional(),
       timezone: z.string().optional(),
       minutes: z.number().optional(),
