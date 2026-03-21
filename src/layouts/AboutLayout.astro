@@ -3,6 +3,7 @@ import type { MarkdownLayoutProps } from "astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
+import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
 import { getCurrentPageLocaleLinks, getLocaleFromPath } from "@/utils/locale";
 import { getUi } from "@/i18n/ui";
 import Layout from "./Layout.astro";
@@ -26,10 +27,35 @@ const t = getUi(locale);
 >
   <Header {locale} {localeLinks} />
   <Breadcrumb {locale} />
-  <main id="main-content" class="app-layout">
-    <section id="about" class="app-prose mb-28 max-w-app prose-img:border-0">
-      <h1 class="text-2xl tracking-wider sm:text-3xl">{frontmatter.title}</h1>
-      <slot />
+  <main
+    id="main-content"
+    class="relative mx-auto mt-6 w-full max-w-6xl px-4 pb-12"
+    data-pagefind-body
+  >
+    <section id="about" class="pixel-panel min-w-0 px-5 py-6 sm:px-8 sm:py-8">
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-4 py-4 text-sm text-foreground/50">
+        <h1 class="inline-block text-xl leading-[1.5] font-bold text-accent sm:text-2xl">
+          {frontmatter.title}
+        </h1>
+
+        <div class="flex shrink-0 items-center gap-3 sm:ml-auto">
+          <LanguageSwitcher
+            locale={locale}
+            links={localeLinks}
+            label={t.common.availableIn}
+            compact
+            iconVariant="language"
+            showUnavailable
+            variant="minimal"
+          />
+        </div>
+      </div>
+
+      <div
+        class="app-prose mt-8 w-full max-w-none prose-img:border-0 prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"
+      >
+        <slot />
+      </div>
     </section>
   </main>
   <Footer {locale} />
