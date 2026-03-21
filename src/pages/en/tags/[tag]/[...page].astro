@@ -48,7 +48,7 @@ const localeLinks = getCurrentPageLocaleLinks(Astro.url.pathname);
     pageDesc={t.page.tagDesc(tagName)}
   >
     <ul>
-      {page.data.map(data => <Card locale={locale} {...data} />)}
+      {page.data.map(data => <Card locale={locale} datetimeVariant="minimal" {...data} />)}
     </ul>
   </Main>
 
