@@ -1,5 +1,5 @@
 ---
-author: Astro Fusion
+author: ClearMark
 pubDatetime: 2026-03-18T11:00:00Z
 title: 为阅读而设计，而不只是为了发布
 lang: zh
@@ -8,7 +8,7 @@ draft: false
 tags:
   - 阅读
   - 设计
-description: 为什么 AstroFusion 更强调阅读流、扫描效率和上下文，而不是不断往界面里堆元素。
+description: 为什么 ClearMark 更强调阅读流、扫描效率和清晰结构，而不是不断往界面里堆元素。
 ---
 
 很多博客主题优化的是“功能上线速度”，而不是一篇长文在读了五分钟之后依然舒服这件事。
@@ -22,7 +22,7 @@ description: 为什么 AstroFusion 更强调阅读流、扫描效率和上下文
 - 目录有帮助但不抢焦点
 - 卡片在点击前提供刚好的信息量
 
-## AstroFusion 刻意避免什么
+## ClearMark 刻意避免什么
 
 这个 starter 不会先摆上重动画、装饰型小部件或高密度侧栏。这些模式在某些场景里有价值，但如果主要任务是阅读，它们往往成本更高。
 

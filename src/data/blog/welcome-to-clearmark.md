@@ -1,18 +1,18 @@
 ---
-author: Astro Fusion
+author: ClearMark
 pubDatetime: 2026-03-20T09:00:00Z
-title: Welcome to AstroFusion
+title: Welcome to ClearMark
 lang: en
-translationKey: welcome-to-astro-fusion
+translationKey: welcome-to-clearmark
 featured: true
 draft: false
 tags:
   - starter
   - intro
-description: A quick tour of the AstroFusion starter and the reading-focused defaults it ships with.
+description: A quick tour of the ClearMark starter and the readable-by-default structure it ships with.
 ---
 
-AstroFusion is a compact blog starter for teams and individuals who want a calm publishing surface without giving up useful reading tools.
+ClearMark is a compact blog starter for teams and individuals who want a calm publishing surface without giving up structure that works well for both AI and human readers.
 
 ## What is included
 

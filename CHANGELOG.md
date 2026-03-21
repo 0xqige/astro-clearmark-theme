@@ -1,12 +1,12 @@
 # Changelog
 
-All notable changes to AstroFusion are documented in this file.
+All notable changes to ClearMark are documented in this file.
 
 ## 0.3.0 - 2026-03-20
 
 ### Added
 
-- starter content set for AstroFusion
+- starter content set for ClearMark
 - reading time, excerpt, math, and responsive TOC defaults
 - refreshed README aligned with current implementation
 
@@ -18,5 +18,5 @@ All notable changes to AstroFusion are documented in this file.
 
 ### Repository
 
-- repository-level branding updated to AstroFusion
+- repository-level branding updated to ClearMark
 - upstream attribution moved to dedicated third-party notices

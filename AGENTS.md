@@ -15,7 +15,7 @@ Use `pnpm install` to install dependencies. Main commands:
 Run `pnpm run build` before opening a PR when you touch routing, content collections, or search-related markup.
 
 ## Coding Style & Naming Conventions
-Prettier is the source of truth: 2-space indentation, semicolons, 80-column width, and LF line endings. Astro files are formatted with `prettier-plugin-astro`; Tailwind class ordering is normalized by `prettier-plugin-tailwindcss`. ESLint uses the Astro and TypeScript recommended configs and rejects `console` usage. Use PascalCase for component files like `PostActions.astro`, camelCase for utilities like `getSortedPosts.ts`, and kebab-case for content filenames like `welcome-to-astro-fusion.md`.
+Prettier is the source of truth: 2-space indentation, semicolons, 80-column width, and LF line endings. Astro files are formatted with `prettier-plugin-astro`; Tailwind class ordering is normalized by `prettier-plugin-tailwindcss`. ESLint uses the Astro and TypeScript recommended configs and rejects `console` usage. Use PascalCase for component files like `PostActions.astro`, camelCase for utilities like `getSortedPosts.ts`, and kebab-case for content filenames like `welcome-to-clearmark.md`.
 
 ## Testing Guidelines
 There is no dedicated automated test suite yet. Treat `pnpm run lint` and `pnpm run build` as the required validation baseline. When adding logic in `src/utils/`, prefer small pure functions so future test coverage is easy to add. For content changes, verify affected routes locally and confirm search, RSS, and OG generation still build cleanly.

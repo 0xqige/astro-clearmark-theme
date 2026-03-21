@@ -1,5 +1,5 @@
 ---
-author: Astro Fusion
+author: ClearMark
 pubDatetime: 2026-03-18T11:00:00Z
 title: Designing for Reading, Not Just Publishing
 lang: en
@@ -8,7 +8,7 @@ draft: false
 tags:
   - reading
   - design
-description: Why AstroFusion emphasizes reading flow, scanning, and context instead of adding more interface chrome.
+description: Why ClearMark emphasizes reading flow, scanning, and structure instead of adding more interface chrome.
 ---
 
 Many blog themes optimize for shipping features. Fewer optimize for how a long page feels after five minutes of reading.
@@ -22,7 +22,7 @@ The best reading interfaces remove friction in small ways:
 - a TOC that helps without stealing focus
 - cards that show enough detail before the click
 
-## What AstroFusion avoids on purpose
+## What ClearMark avoids on purpose
 
 The starter does not lead with heavy animation, decorative widgets, or dense sidebars. Those patterns can be useful, but they are expensive when the main job is reading.
 

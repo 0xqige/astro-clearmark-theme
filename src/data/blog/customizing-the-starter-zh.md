@@ -1,7 +1,7 @@
 ---
-author: Astro Fusion
+author: ClearMark
 pubDatetime: 2026-03-16T08:45:00Z
-title: 在不破坏简洁感的前提下定制 AstroFusion
+title: 在不破坏简洁感的前提下定制 ClearMark
 lang: zh
 translationKey: customizing-the-starter
 draft: false
@@ -11,7 +11,7 @@ tags:
 description: 先改哪些地方最安全，哪些结构最好等内容稳定后再动。
 ---
 
-很多团队在 starter 还没被真正使用前，就过早开始大改。对 AstroFusion 来说，更稳妥的顺序是先改外层，再改内容模型。
+很多团队在 starter 还没被真正使用前，就过早开始大改。对 ClearMark 来说，更稳妥的顺序是先改外层，再改内容模型。
 
 ## 优先修改的部分
 

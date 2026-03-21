@@ -1,5 +1,5 @@
 ---
-author: Astro Fusion
+author: ClearMark
 pubDatetime: 2026-03-17T10:15:00Z
 title: Math, Search, and TOC in One Lightweight Stack
 lang: en
@@ -8,10 +8,10 @@ draft: false
 tags:
   - features
   - docs
-description: A compact overview of the reading features AstroFusion keeps by default and why they belong together.
+description: A compact overview of the reading features ClearMark keeps by default and why they belong together.
 ---
 
-AstroFusion keeps a narrow feature set, but the defaults are chosen to work together.
+ClearMark keeps a narrow feature set, but the defaults are chosen to work together.
 
 ## Search
 
@@ -23,7 +23,7 @@ Markdown plus `remark-math` and `rehype-katex` is enough for technical writing. 
 
 ## Table of contents
 
-The TOC is useful when headings carry real meaning. In AstroFusion it is responsive:
+The TOC is useful when headings carry real meaning. In ClearMark it is responsive:
 
 - on mobile it collapses
 - on desktop it sits beside the article

@@ -1,18 +1,18 @@
 ---
-author: Astro Fusion
+author: ClearMark
 pubDatetime: 2026-03-20T09:00:00Z
-title: 欢迎来到 AstroFusion
+title: 欢迎来到 ClearMark
 lang: zh
-translationKey: welcome-to-astro-fusion
+translationKey: welcome-to-clearmark
 featured: true
 draft: false
 tags:
   - starter
   - 介绍
-description: 快速了解 AstroFusion 默认提供的阅读增强能力，以及它为什么保持克制。
+description: 快速了解 ClearMark 默认提供的阅读增强能力，以及它为何适合 AI 与人类共同阅读。
 ---
 
-AstroFusion 是一个面向团队和个人的紧凑博客 starter。它想做的是提供一个安静的发布表面，同时保留真正有价值的阅读工具。
+ClearMark 是一个面向团队和个人的紧凑博客 starter。它想做的是提供一个安静的发布表面，同时保留对 AI 与人类都真正有价值的阅读工具与清晰结构。
 
 ## 默认包含什么
 

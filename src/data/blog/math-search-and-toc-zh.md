@@ -1,5 +1,5 @@
 ---
-author: Astro Fusion
+author: ClearMark
 pubDatetime: 2026-03-17T10:15:00Z
 title: 用一套轻量组合同时支持公式、搜索与目录
 lang: zh
@@ -8,10 +8,10 @@ draft: false
 tags:
   - 功能
   - 文档
-description: AstroFusion 默认保留的阅读增强功能，以及它们为什么应该被组合在一起。
+description: ClearMark 默认保留的阅读增强功能，以及它们为什么应该被组合在一起。
 ---
 
-AstroFusion 的功能面不宽，但保留下来的默认能力彼此之间是互相配合的。
+ClearMark 的功能面不宽，但保留下来的默认能力彼此之间是互相配合的。
 
 ## 搜索
 
@@ -23,7 +23,7 @@ Markdown 配合 `remark-math` 和 `rehype-katex` 已经足够支撑技术写作�
 
 ## 目录
 
-只有当标题真正承担结构作用时，目录才有意义。在 AstroFusion 里：
+只有当标题真正承担结构作用时，目录才有意义。在 ClearMark 里：
 
 - 移动端目录默认折叠
 - 桌面端目录停靠在正文旁边

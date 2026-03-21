@@ -1,6 +1,6 @@
-# AstroFusion
+# ClearMark
 
-AstroFusion is a compact Astro blog starter focused on reading flow. It keeps the structure small while shipping a few useful content features by default:
+ClearMark is a compact Astro blog starter built for content that should stay easy to read for both humans and AI systems. It keeps the structure small while shipping a few useful content features by default:
 
 - reading time and word count
 - automatic excerpts
@@ -11,16 +11,16 @@ AstroFusion is a compact Astro blog starter focused on reading flow. It keeps th
 
 ## What It Is
 
-`astro-fusion` was built by merging a minimal Astro blog base with a lighter set of reading-oriented enhancements. The result is meant to be easier to customize than a larger documentation theme while still feeling more capable than a plain starter.
+`clearmark` was built from a minimal Astro blog base with a lighter set of reading-oriented enhancements and clearer content structure. The result is easier to customize than a larger documentation theme while still feeling more capable than a plain starter.
 
-The current default content is a small AstroFusion starter set with no bundled legacy article set.
+The current default content is a small ClearMark starter set with no bundled legacy article set.
 
 ## Project Structure
 
 ```bash
-astro-fusion/
+clearmark/
 ├── public/
-│   ├── astro-fusion-og.jpg
+│   ├── clearmark-og.jpg
 │   ├── favicon.svg
 │   └── pagefind/
 ├── src/

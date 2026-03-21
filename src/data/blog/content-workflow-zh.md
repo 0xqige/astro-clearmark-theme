@@ -1,7 +1,7 @@
 ---
-author: Astro Fusion
+author: ClearMark
 pubDatetime: 2026-03-19T15:30:00Z
-title: AstroFusion 的实用内容工作流
+title: ClearMark 的实用内容工作流
 lang: zh
 translationKey: content-workflow
 featured: true
@@ -9,10 +9,10 @@ draft: false
 tags:
   - 文档
   - 工作流
-description: 一套足够简单的发布流程，帮助你在 AstroFusion 里组织文章、笔记和参考内容。
+description: 一套足够简单的发布流程，帮助你在 ClearMark 里组织文章、笔记和参考内容。
 ---
 
-AstroFusion 最适合搭配一套和主题一样克制的内容工作流。
+ClearMark 最适合搭配一套和主题一样克制的内容工作流。
 
 ## 有用的内容分层
 

@@ -1,5 +1,5 @@
 ---
-author: Astro Fusion
+author: ClearMark
 pubDatetime: 2026-03-16T08:45:00Z
 title: Customizing the Starter Without Breaking the Simplicity
 lang: en
@@ -8,10 +8,10 @@ draft: false
 tags:
   - customization
   - starter
-description: The safest places to customize AstroFusion first, and which parts are worth leaving alone until the content is stable.
+description: The safest places to customize ClearMark first, and which parts are worth leaving alone until the content is stable.
 ---
 
-Most teams customize a starter too early. AstroFusion is easier to adapt when you change the outer layer first and the content model second.
+Most teams customize a starter too early. ClearMark is easier to adapt when you change the outer layer first and the content model second.
 
 ## Safe first edits
 

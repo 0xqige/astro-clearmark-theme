@@ -3,8 +3,8 @@ import type { Locale } from "./config";
 export const ui = {
   zh: {
     site: {
-      title: "AstroFusion",
-      description: "一套以阅读体验为中心、保持极简结构的 Astro 博客主题。",
+      title: "ClearMark",
+      description: "一套为 AI 与人类共同阅读优化、结构清晰的 Astro 博客主题。",
     },
     nav: {
       skipToContent: "跳到正文",
@@ -65,12 +65,12 @@ export const ui = {
       pageSuffix: (page: number) => (page > 1 ? `（第 ${page} 页）` : ""),
     },
     home: {
-      badge: "极简 Astro 主题",
-      title: "AstroFusion，让写作克制，让阅读顺滑。",
+      badge: "AI + 人类可读的 Astro 主题",
+      title: "ClearMark，让内容同时对 AI 与人类更清晰。",
       intro:
-        "一个紧凑的 Astro 博客起点，在保持安静布局的同时补齐真正有用的阅读增强：阅读时长、自动摘要、公式渲染、静态搜索和不会喧宾夺主的目录。",
+        "一个强调结构清晰的 Astro 博客起点，在保持安静布局的同时补齐真正有用的阅读增强：阅读时长、自动摘要、公式渲染、静态搜索，以及更利于人和 AI 理解内容的页面组织。",
       browsePosts: "浏览文章",
-      whyAstroFusion: "为什么选择 AstroFusion",
+      whyClearMark: "为什么选择 ClearMark",
       reading: "阅读",
       readingValue: "目录 + 公式",
       publishing: "发布",
@@ -124,8 +124,9 @@ export const ui = {
   },
   en: {
     site: {
-      title: "AstroFusion",
-      description: "A minimal Astro blog theme with lightweight reading enhancements.",
+      title: "ClearMark",
+      description:
+        "An Astro blog theme optimized for both AI and human readers, with clear structure and lightweight reading enhancements.",
     },
     nav: {
       skipToContent: "Skip to content",
@@ -186,12 +187,12 @@ export const ui = {
       pageSuffix: (page: number) => (page > 1 ? ` (page ${page})` : ""),
     },
     home: {
-      badge: "Minimal Astro Theme",
-      title: "AstroFusion for crisp writing and better reading flow.",
+      badge: "Readable by AI and Humans",
+      title: "ClearMark for clearer writing and more readable structure.",
       intro:
-        "A compact Astro blog starter that keeps the layout calm while adding the useful parts: reading time, auto excerpts, math rendering, static search, and a table of contents that stays out of the way.",
+        "A compact Astro blog starter with calm layouts and useful reading tools: reading time, auto excerpts, math rendering, static search, and page structure that is easier for both people and AI systems to follow.",
       browsePosts: "Browse Posts",
-      whyAstroFusion: "Why AstroFusion",
+      whyClearMark: "Why ClearMark",
       reading: "Reading",
       readingValue: "TOC + Math",
       publishing: "Publishing",

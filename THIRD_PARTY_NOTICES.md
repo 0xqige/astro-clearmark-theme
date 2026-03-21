@@ -2,7 +2,7 @@
 
 ## AstroPaper
 
-AstroFusion is derived in part from the AstroPaper project.
+ClearMark is derived in part from the AstroPaper project.
 
 - Project: AstroPaper
 - Original author: Sat Naing

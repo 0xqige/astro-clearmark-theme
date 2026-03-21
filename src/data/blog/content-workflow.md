@@ -1,7 +1,7 @@
 ---
-author: Astro Fusion
+author: ClearMark
 pubDatetime: 2026-03-19T15:30:00Z
-title: A Practical Content Workflow for AstroFusion
+title: A Practical Content Workflow for ClearMark
 lang: en
 translationKey: content-workflow
 featured: true
@@ -9,10 +9,10 @@ draft: false
 tags:
   - docs
   - workflow
-description: A simple publishing workflow for keeping posts, notes, and reference articles organized inside AstroFusion.
+description: A simple publishing workflow for keeping posts, notes, and reference articles organized inside ClearMark.
 ---
 
-AstroFusion works best when the content workflow stays as simple as the theme itself.
+ClearMark works best when the content workflow stays as simple as the theme itself.
 
 ## A useful content split
 
