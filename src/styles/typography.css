@@ -79,7 +79,7 @@
     }
 
     .astro-code code {
-      @apply flex-[1_0_100%] bg-inherit p-0;
+      @apply flex-[1_0_100%] bg-inherit p-0 shadow-none;
     }
 
     blockquote {
@@ -96,18 +96,18 @@
     }
 
     pre {
-      @apply border-2 border-border focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-solid;
+      @apply border-t-2 border-s-2 border-transparent border-t-border border-s-border focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-solid;
       box-shadow: 4px 4px 0 0 var(--color-shadow);
     }
   }
 
   /* ===== Code Blocks & Syntax Highlighting ===== */
   .astro-code {
-    @apply relative flex border-2 border-border bg-(--shiki-light-bg) text-(--shiki-light) outline-border [&_span]:text-(--shiki-light);
+    @apply relative flex border-t-2 border-s-2 border-transparent border-t-border border-s-border bg-(--shiki-light-bg) text-(--shiki-light) outline-border [&_span]:text-(--shiki-light);
   }
 
   .astro-code.has-copy-code {
-    @apply pe-14 pt-12;
+    @apply pe-14;
   }
 
   html[data-theme="dark"] .astro-code {
