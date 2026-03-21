@@ -1,0 +1,57 @@
+---
+type Segment = {
+  content: string;
+  kind: "latin" | "plain";
+};
+
+type Props = {
+  text: string;
+  class?: string;
+};
+
+const { text, class: className = "" } = Astro.props;
+
+const latinPattern =
+  /[A-Za-z0-9]+(?:[A-Za-z0-9 .,:;!?&/+_-]*[A-Za-z0-9]+)*/g;
+
+const segments: Segment[] = [];
+let lastIndex = 0;
+
+for (const match of text.matchAll(latinPattern)) {
+  const start = match.index ?? 0;
+  const content = match[0];
+
+  if (start > lastIndex) {
+    segments.push({
+      content: text.slice(lastIndex, start),
+      kind: "plain",
+    });
+  }
+
+  segments.push({ content, kind: "latin" });
+  lastIndex = start + content.length;
+}
+
+if (lastIndex < text.length) {
+  segments.push({
+    content: text.slice(lastIndex),
+    kind: "plain",
+  });
+}
+---
+
+<span class:list={["mixed-title", className]}>
+  {
+    segments.map(segment => (
+      <span
+        class:list={[
+          segment.kind === "latin"
+            ? "mixed-title-latin"
+            : "mixed-title-plain",
+        ]}
+      >
+        {segment.content}
+      </span>
+    ))
+  }
+</span>

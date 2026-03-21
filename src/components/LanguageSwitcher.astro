@@ -13,6 +13,7 @@ type Props = {
   showUnavailable?: boolean;
   iconVariant?: "globe" | "document" | "language";
   variant?: "default" | "minimal";
+  class?: string;
 };
 
 const {
@@ -23,6 +24,7 @@ const {
   showUnavailable = false,
   iconVariant = "globe",
   variant = "default",
+  class: className = "",
 } = Astro.props;
 
 const t = getUi(locale);
@@ -51,6 +53,7 @@ const tooltipClass =
             : variant === "minimal"
               ? ""
               : "size-9 rounded-full",
+          className,
         ]}
         title={`${label}: ${alternateLabel}`}
         aria-label={`${label}: ${alternateLabel}`}
@@ -97,9 +100,10 @@ const tooltipClass =
               ? variant === "minimal"
                 ? ""
                 : "h-11 w-11 rounded-2xl"
-              : variant === "minimal"
-                ? ""
-                : "size-9 rounded-full",
+            : variant === "minimal"
+              ? ""
+              : "size-9 rounded-full",
+            className,
           ]}
           title={t.common.noTranslation}
           aria-label={t.common.noTranslation}

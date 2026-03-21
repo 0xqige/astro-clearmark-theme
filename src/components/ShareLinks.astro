@@ -23,16 +23,16 @@ const linkTitles = {
 
 {
   SHARE_LINKS.length > 0 && (
-    <div class="flex flex-none flex-col items-center justify-center gap-1 md:items-start">
-      <span class="italic">{t.common.shareThisPost}</span>
+    <div class="pixel-panel flex flex-none flex-col items-center justify-center gap-3 px-4 py-4 md:items-start">
+      <span class="text-xs text-accent">{t.common.shareThisPost}</span>
       <div class="text-center">
         {SHARE_LINKS.map(social => (
           <LinkButton
             href={`${social.href + URL}`}
-            class="scale-90 p-2 hover:rotate-6 sm:p-1"
+            class="scale-90 p-2 sm:p-2"
             title={linkTitles[social.name as keyof typeof linkTitles]}
           >
-            <social.icon class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" />
+            <social.icon class="inline-block size-5 fill-transparent stroke-current stroke-[2.4] opacity-90" />
             <span class="sr-only">{linkTitles[social.name as keyof typeof linkTitles]}</span>
           </LinkButton>
         ))}
