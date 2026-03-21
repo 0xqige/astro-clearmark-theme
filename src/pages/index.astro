@@ -25,15 +25,15 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 
 <Layout locale={locale} localeLinks={localeLinks} title={`${SITE.title} | ${t.site.description}`} description={t.site.description}>
   <Header {locale} {localeLinks} />
-  <main id="main-content" data-layout="index" class="mx-auto w-full max-w-6xl px-4">
+  <main id="main-content" data-layout="index" class="mx-auto mt-6 w-full max-w-6xl px-4">
     <section
       id="hero"
       class:list={[
-        "grid gap-6 border-b border-border py-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end",
+        "grid gap-6 py-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-stretch",
       ]}
     >
-      <div>
-        <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs uppercase tracking-[0.24em] text-accent">
+      <div class="pixel-panel px-5 py-6 sm:px-8 sm:py-8">
+        <div class="mb-4 inline-flex items-center gap-2 border-2 border-border bg-surface-strong px-3 py-2 text-[10px] uppercase tracking-[0.24em] text-accent shadow-[3px_3px_0_0_var(--color-shadow)]">
           {t.home.badge}
           <a
             target="_blank"
@@ -50,40 +50,40 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
             <span class="sr-only">{t.common.rssFeed}</span>
           </a>
         </div>
-        <h1 class="max-w-3xl text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+        <h1 class="max-w-3xl text-3xl leading-[1.35] font-bold text-accent sm:text-4xl lg:text-5xl">
           {t.home.title}
         </h1>
-        <p class="mt-4 max-w-2xl text-base leading-7 text-foreground/80 sm:text-lg">
+        <p class="mt-5 max-w-2xl text-sm leading-7 text-foreground/80 sm:text-base">
           {t.home.intro}
         </p>
         <div class="mt-6 flex flex-wrap items-center gap-3">
-          <LinkButton href={localizePath("/posts/", locale)} class="rounded-full border border-border px-4 py-2 hover:border-accent">
+          <LinkButton href={localizePath("/posts/", locale)}>
             {t.home.browsePosts}
             <IconArrowRight class="inline-block rtl:-rotate-180" />
           </LinkButton>
-          <LinkButton href={localizePath("/about/", locale)} class="rounded-full border border-border px-4 py-2 hover:border-accent">
+          <LinkButton href={localizePath("/about/", locale)}>
             {t.home.whyAstroFusion}
           </LinkButton>
         </div>
       </div>
 
-      <div class="content-panel p-5">
+      <div class="pixel-panel p-5">
         <div class="grid grid-cols-2 gap-3 text-sm">
-          <div class="rounded-2xl bg-background px-4 py-3">
-            <div class="text-xs uppercase tracking-[0.2em] text-foreground/55">{t.home.reading}</div>
-            <div class="mt-2 text-lg font-semibold">{t.home.readingValue}</div>
+          <div class="border-2 border-border bg-background px-4 py-3 shadow-[3px_3px_0_0_var(--color-shadow)]">
+            <div class="text-[10px] uppercase tracking-[0.2em] text-foreground/55">{t.home.reading}</div>
+            <div class="mt-2 text-sm font-semibold sm:text-base">{t.home.readingValue}</div>
           </div>
-          <div class="rounded-2xl bg-background px-4 py-3">
-            <div class="text-xs uppercase tracking-[0.2em] text-foreground/55">{t.home.publishing}</div>
-            <div class="mt-2 text-lg font-semibold">{t.home.publishingValue}</div>
+          <div class="border-2 border-border bg-background px-4 py-3 shadow-[3px_3px_0_0_var(--color-shadow)]">
+            <div class="text-[10px] uppercase tracking-[0.2em] text-foreground/55">{t.home.publishing}</div>
+            <div class="mt-2 text-sm font-semibold sm:text-base">{t.home.publishingValue}</div>
           </div>
-          <div class="rounded-2xl bg-background px-4 py-3">
-            <div class="text-xs uppercase tracking-[0.2em] text-foreground/55">{t.home.style}</div>
-            <div class="mt-2 text-lg font-semibold">{t.home.styleValue}</div>
+          <div class="border-2 border-border bg-background px-4 py-3 shadow-[3px_3px_0_0_var(--color-shadow)]">
+            <div class="text-[10px] uppercase tracking-[0.2em] text-foreground/55">{t.home.style}</div>
+            <div class="mt-2 text-sm font-semibold sm:text-base">{t.home.styleValue}</div>
           </div>
-          <div class="rounded-2xl bg-background px-4 py-3">
-            <div class="text-xs uppercase tracking-[0.2em] text-foreground/55">{t.home.setup}</div>
-            <div class="mt-2 text-lg font-semibold">{t.home.setupValue}</div>
+          <div class="border-2 border-border bg-background px-4 py-3 shadow-[3px_3px_0_0_var(--color-shadow)]">
+            <div class="text-[10px] uppercase tracking-[0.2em] text-foreground/55">{t.home.setup}</div>
+            <div class="mt-2 text-sm font-semibold sm:text-base">{t.home.setupValue}</div>
           </div>
         </div>
         <p class="mt-4 text-sm leading-6 text-foreground/70">
@@ -106,10 +106,10 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
           id="featured"
           class:list={[
             "pt-12 pb-6",
-            { "border-b border-border": recentPosts.length > 0 },
+            { "border-b-2 border-border": recentPosts.length > 0 },
           ]}
         >
-          <h2 class="text-2xl font-semibold tracking-wide">{t.common.featuredNotes}</h2>
+          <h2 class="text-lg font-semibold tracking-wide text-accent">{t.common.featuredNotes}</h2>
           <ul>
             {featuredPosts.map(data => (
               <Card locale={locale} variant="h3" {...data} />
@@ -122,7 +122,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
     {
       recentPosts.length > 0 && (
         <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">{t.common.latestWriting}</h2>
+          <h2 class="text-lg font-semibold tracking-wide text-accent">{t.common.latestWriting}</h2>
           <ul>
             {recentPosts.map(
               (data, index) =>
@@ -134,7 +134,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
     }
 
     <div class="my-8 text-center">
-      <LinkButton href={localizePath("/posts/", locale)}>
+      <LinkButton href={localizePath("/posts/", locale)} class="mx-auto">
         {t.common.browsePosts}
         <IconArrowRight class="inline-block rtl:-rotate-180" />
       </LinkButton>

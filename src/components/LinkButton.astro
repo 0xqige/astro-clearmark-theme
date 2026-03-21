@@ -11,8 +11,10 @@ const Button = disabled ? "span" : "a";
 <Button
   aria-disabled={disabled}
   class:list={[
-    "group inline-flex items-center gap-1",
-    { "hover:text-accent": !disabled },
+    "group inline-flex items-center gap-2",
+    "border-2 border-border bg-surface-strong px-4 py-2 text-xs uppercase shadow-[4px_4px_0_0_var(--color-shadow)] transition-transform duration-150",
+    { "hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-accent hover:text-background hover:shadow-[2px_2px_0_0_var(--color-shadow)]": !disabled },
+    { "opacity-50": disabled },
     className,
   ]}
   {...attrs}

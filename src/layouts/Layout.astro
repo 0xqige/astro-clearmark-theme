@@ -1,5 +1,4 @@
 ---
-import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import { PUBLIC_GOOGLE_SITE_VERIFICATION } from "astro:env/client";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
@@ -68,11 +67,18 @@ const structuredData = {
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Load Font -->
-    <Font
-      cssVariable="--font-google-sans-code"
-      preload={[{ subset: "latin", weight: 400, style: "normal" }]}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
     />
+    <style is:inline>
+      :root {
+        --font-pixel: "Press Start 2P", monospace;
+        --font-body: "IBM Plex Mono", "SFMono-Regular", monospace;
+      }
+    </style>
 
     <!-- General Meta Tags -->
     <title>{title}</title>

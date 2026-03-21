@@ -21,14 +21,14 @@ const showDesktop = mode === "all" || mode === "desktop";
   tocHeadings.length > 0 && (
     <>
       {showMobile && (
-        <details class:list={["rounded-2xl border border-border bg-background/90 p-4 lg:hidden", className]}>
-          <summary class="cursor-pointer list-none text-sm font-semibold tracking-wide text-accent">
+        <details class:list={["pixel-panel bg-surface px-4 py-4 lg:hidden", className]}>
+          <summary class="cursor-pointer list-none text-xs font-semibold tracking-wide text-accent">
             {t.common.onThisPage}
           </summary>
           <ul class="mt-3 space-y-2 text-sm">
             {tocHeadings.map(heading => (
               <li class:list={{ "ms-4": heading.depth === 3 }}>
-                <a href={`#${heading.slug}`} class="text-foreground/80 hover:text-accent hover:underline">
+                <a href={`#${heading.slug}`} class="text-foreground/80 hover:text-accent">
                   {heading.text}
                 </a>
               </li>
@@ -40,16 +40,16 @@ const showDesktop = mode === "all" || mode === "desktop";
       {showDesktop && (
         <nav
           class:list={[
-            "sticky top-24 hidden rounded-2xl border border-border bg-background/90 p-4 lg:block",
+            "pixel-panel sticky top-24 hidden bg-surface px-4 py-4 lg:block",
             className,
           ]}
           aria-label={t.common.tableOfContents}
         >
-          <h2 class="mb-3 text-sm font-semibold tracking-wide text-accent">{t.common.onThisPage}</h2>
+          <h2 class="mb-3 text-xs font-semibold tracking-wide text-accent">{t.common.onThisPage}</h2>
           <ul class="space-y-2 text-sm">
             {tocHeadings.map(heading => (
               <li class:list={{ "ms-4": heading.depth === 3 }}>
-                <a href={`#${heading.slug}`} class="text-foreground/75 hover:text-accent hover:underline">
+                <a href={`#${heading.slug}`} class="text-foreground/75 hover:text-accent">
                   {heading.text}
                 </a>
               </li>
