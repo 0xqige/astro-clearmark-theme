@@ -4,7 +4,7 @@ export const ui = {
   zh: {
     site: {
       title: "ClearMark",
-      description: "一套为 AI 与人类共同阅读优化、结构清晰的 Astro 博客主题。",
+      description: "为人类与 AI 而写的清晰内容主题",
     },
     nav: {
       skipToContent: "跳到正文",
@@ -66,9 +66,9 @@ export const ui = {
     },
     home: {
       badge: "AI + 人类可读的 Astro 主题",
-      title: "ClearMark，让内容同时对 AI 与人类更清晰。",
+      title: "ClearMark 为人类与 AI 而写",
       intro:
-        "一个强调结构清晰的 Astro 博客起点，在保持安静布局的同时补齐真正有用的阅读增强：阅读时长、自动摘要、公式渲染、静态搜索，以及更利于人和 AI 理解内容的页面组织。",
+        "一个为清晰表达而生的 Astro 博客主题 兼顾人类阅读体验与 AI 理解效率",
       browsePosts: "浏览文章",
       whyClearMark: "为什么选择 ClearMark",
       reading: "阅读",
@@ -129,8 +129,7 @@ export const ui = {
   en: {
     site: {
       title: "ClearMark",
-      description:
-        "An Astro blog theme optimized for both AI and human readers, with clear structure and lightweight reading enhancements.",
+      description: "A clear content theme written for humans and AI",
     },
     nav: {
       skipToContent: "Skip to content",
@@ -192,9 +191,9 @@ export const ui = {
     },
     home: {
       badge: "Readable by AI and Humans",
-      title: "ClearMark for clearer writing and more readable structure.",
+      title: "ClearMark Written for Humans and AI",
       intro:
-        "A compact Astro blog starter with calm layouts and useful reading tools: reading time, auto excerpts, math rendering, static search, and page structure that is easier for both people and AI systems to follow.",
+        "An Astro blog theme for clear publishing with structure that works for both human readers and AI",
       browsePosts: "Browse Posts",
       whyClearMark: "Why ClearMark",
       reading: "Reading",
