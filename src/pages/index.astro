@@ -19,6 +19,9 @@ const t = getUi(locale);
 const posts = await getCollection("blog");
 const localeLinks = getCurrentPageLocaleLinks(Astro.url.pathname);
 const sortedPosts = filterPostsByLocale(posts, locale);
+const guidePosts = sortedPosts.filter(post =>
+  post.data.tags.includes("clearmark-guide")
+);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 ---
@@ -106,6 +109,30 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
         }
       </div>
     </section>
+
+    {
+      guidePosts.length > 0 && (
+        <section id="guide-series" class="pt-8 pb-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-semibold tracking-wide text-accent">教程系列</h2>
+              <p class="mt-2 text-sm leading-6 text-foreground/70">
+                按顺序阅读这组文章，可以最快把 ClearMark 从默认主题改成可发布的内容站。
+              </p>
+            </div>
+            <LinkButton href={localizePath("/tags/clearmark-guide/", locale)}>
+              查看全部教程
+              <IconArrowRight class="inline-block rtl:-rotate-180" />
+            </LinkButton>
+          </div>
+          <ul>
+            {guidePosts.slice(0, 5).map(data => (
+              <Card locale={locale} variant="h3" {...data} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     {
       featuredPosts.length > 0 && (
