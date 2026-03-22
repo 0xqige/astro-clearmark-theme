@@ -12,6 +12,8 @@ coverage/
 
 # local search index output
 public/pagefind/
+public/llms.txt
+public/llms-full.txt
 
 # logs
 *.log

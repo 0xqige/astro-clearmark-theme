@@ -84,6 +84,8 @@ pnpm run lint
 pnpm run format:check
 ```
 
+`pnpm run build` will regenerate `public/llms.txt` and `public/llms-full.txt` before Astro build. These files are build artifacts and are gitignored by default.
+
 `pnpm run build` runs:
 
 1. `astro check`
