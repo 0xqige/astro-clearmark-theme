@@ -14,7 +14,7 @@ export const SITE = {
   editPost: {
     enabled: false,
     text: "Edit page",
-    url: "",
+    url: "https://github.com/0xqige/astro-clearmark-theme/tree/main/",
   },
   dynamicOgImage: true,
   dir: "ltr", // "rtl" | "auto"

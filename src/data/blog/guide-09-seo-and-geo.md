@@ -102,6 +102,18 @@ Beyond common frontmatter fields, ClearMark keeps two details that help discover
 
 That means systems do not have to wait for client-side enhancement before starting to understand the body.
 
+## What ClearMark supports specifically for AI LLMs
+
+Beyond general SEO hygiene, the current setup includes explicit LLM-oriented support:
+
+- `llms.txt` at the site root with a clean index of key pages and post links
+- `llms-full.txt` at the site root with an aggregated long-form content bundle for one-shot ingestion
+- build-time generation of both files, so the LLM index stays aligned with current content
+- direct `.md` endpoints for each post permalink, useful when agents prefer raw markdown over rendered HTML
+- server-rendered article structure with visible summaries and headings, reducing extraction ambiguity
+
+In short, ClearMark does not only optimize pages for browser users and crawlers. It also exposes a deliberate machine-readable layer for LLM tooling.
+
 ## GEO is not opportunism, it is lowering explanation cost
 
 If the server-rendered HTML already makes the article clear, AI systems can extract, summarize, and cite it more easily.
